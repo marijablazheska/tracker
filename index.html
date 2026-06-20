@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Обои го денот - Следење расположение и спиење</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Следење расположение и спиење">
+        <header class="topbar">
+          <div>
+            <h1>Обои го денот</h1>
+          </div>
+          <div class="month-controls" aria-label="Контроли за календар">
+            <button class="icon-button" id="prevMonth" type="button" aria-label="Претходен месец">‹</button>
+            <h2 id="monthLabel">Месец</h2>
+            <button class="icon-button" id="nextMonth" type="button" aria-label="Следен месец">›</button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <section class="calendar-panel" aria-label="Календар на расположение">
+            <div class="weekday-row" aria-hidden="true">
+              <span>Пон</span>
+              <span>Вто</span>
+              <span>Сре</span>
+              <span>Чет</span>
+              <span>Пет</span>
+              <span>Саб</span>
+              <span>Нед</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </section>
+
+          <aside class="entry-panel" aria-label="Дневен запис">
+            <div class="selected-day">
+              <p class="eyebrow">Избран ден</p>
+              <h2 id="selectedDateLabel">Денес</h2>
+            </div>
+
+            <form id="entryForm">
+              <fieldset>
+                <legend>Бои на расположение</legend>
+                <div class="mood-options" id="moodOptions"></div>
+              </fieldset>
+
+              <div class="time-row">
+                <label>
+                  Легнав во
+                  <input id="bedTime" type="time" />
+                </label>
+                <label>
+                  Се разбудив во
+                  <input id="wakeTime" type="time" />
+                </label>
+              </div>
+
+              <label>
+                Дневна белешка
+                <textarea id="dailyNote" rows="4" placeholder="Што влијаеше на твоето расположение денес?"></textarea>
+              </label>
+
+              <div class="button-row">
+                <button class="primary-button" type="submit">Зачувај ден</button>
+                <button class="ghost-button" id="clearDay" type="button">Исчисти</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+
+        <section class="insights-band" aria-label="Месечни увиди">
+          <article>
+            <span id="sleepDuration">--</span>
+            <p>Спиење за избраниот ден</p>
+          </article>
+          <article>
+            <span id="averageSleep">--</span>
+            <p>Просечно внесено време на спиење</p>
+          </article>
+          <article>
+            <span id="commonMood">--</span>
+            <p>Најчесто расположение</p>
+          </article>
+          <article class="wide-insight">
+            <span id="wellbeingHint">Избери ден за почеток.</span>
+            <p>Нежен потсетник</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
